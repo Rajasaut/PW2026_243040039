@@ -24,8 +24,8 @@ export default function KontakPage() {
           <h2 className="font-semibold text-slate-900">Hubungi Kami</h2>
           <ul className="mt-2 space-y-1 text-sm text-slate-600">
             <li>Email: kemahasiswaan@kampus.ac.id</li>
-            <li>WhatsApp: 0812-0000-0000</li>
-            <li>Lokasi: Gedung Kemahasiswaan Lt. 1</li>
+            <li>WhatsApp: 0813-9570-5998</li>
+            <li>Lokasi: Gedung Kemahasiswaan Lt.4, di Tamansari UNPAS</li>
           </ul>
         </div>
       </div>

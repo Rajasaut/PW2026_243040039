@@ -21,7 +21,8 @@ export default function RootLayout({
           {children}
         </main>
         <footer className="border-t border-slate-200 bg-white py-5 text-center text-sm text-slate-500">
-          Direktori UKM Kampus &copy; 2026 - Tugas Modul 3 Praktikum Web
+          Direktori UKM Kampus &copy; 2026 - Tugas Modul 3 Praktikum Web ,Raja
+          Saut Sihaloho NPM : 243040039
         </footer>
       </body>
     </html>
