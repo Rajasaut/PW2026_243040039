@@ -1,15 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-
-type DetailProduk = {
-  id: number;
-  title: string;
-  description: string;
-  category: string;
-  price: number;
-  rating: number;
-  stock: number;
-};
+import { ambilDetailProduk } from '@/lib/referensi';
 
 export default async function DetailReferensi({
   params,
@@ -18,20 +9,25 @@ export default async function DetailReferensi({
 }) {
   const { id } = await params; // wajib await di Next.js 16
 
-  const res = await fetch(`https://dummyjson.com/products/${id}`, {
-    cache: 'no-store',
-  });
+  const idProduk = Number(id);
+  if (!Number.isInteger(idProduk) || idProduk < 1) notFound();
 
-  if (res.status === 404) notFound();
-  if (!res.ok) throw new Error('Gagal mengambil detail produk.');
-
-  const produk: DetailProduk = await res.json();
+  const { product: produk, menggunakanContoh } = await ambilDetailProduk(idProduk);
+  if (!produk) notFound();
 
   return (
     <section className="space-y-4">
       <Link href="/referensi" className="text-sm font-semibold underline text-stone-800">
         Kembali ke Referensi
       </Link>
+      {menggunakanContoh && (
+        <p
+          role="status"
+          className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-medium text-amber-800"
+        >
+          API DummyJSON tidak dapat dihubungi. Data contoh lokal ditampilkan sementara.
+        </p>
+      )}
       <div className="rounded-xl border border-stone-200 bg-white p-6 shadow-sm">
         <p className="text-xs font-bold uppercase text-stone-500">{produk.category}</p>
         <h1 className="mt-1 text-2xl font-bold text-stone-900">{produk.title}</h1>

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import type { ReactNode } from 'react';
-import Link from 'next/link';
+import { Suspense, type ReactNode } from 'react';
 import './globals.css';
+import NavLinks from './components/NavLinks';
 
 export const metadata: Metadata = {
   title: 'Inventaris UKM, Tugas Modul 4 Praktikum Web',
@@ -11,18 +11,24 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="id">
-      <body className="bg-[#FAF8F5] text-stone-900 min-h-screen">
-        <nav className="border-b border-stone-200 bg-white">
-          <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3.5">
-            <span className="font-bold text-stone-900">Inventaris UKM</span>
-            <div className="flex gap-6 text-sm font-semibold text-stone-700">
-              <Link href="/" className="hover:text-stone-950">Inventaris</Link>
-              <Link href="/referensi" className="hover:text-stone-950">Referensi (API Publik)</Link>
-              <Link href="/api/inventaris" target="_blank" className="hover:text-stone-950">JSON API</Link>
-            </div>
+      <body className="min-h-screen bg-slate-50 text-slate-900">
+        <nav className="sticky top-0 z-40 border-b border-slate-200 bg-white/80 backdrop-blur">
+          <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-3">
+            <span className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-lg">
+                📦
+              </span>
+              Inventaris UKM
+            </span>
+            <Suspense fallback={<div className="h-9" aria-hidden="true" />}>
+              <NavLinks />
+            </Suspense>
           </div>
         </nav>
-        <main className="mx-auto max-w-5xl px-6 py-7">{children}</main>
+        <main className="mx-auto max-w-5xl px-6 py-8">{children}</main>
+        <footer className="pb-8 text-center text-xs text-slate-400">
+          Praktikum Web, Modul 4: Data Fetching & Route Handlers (Next.js 16)
+        </footer>
       </body>
     </html>
   );
